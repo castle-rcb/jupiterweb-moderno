@@ -93,3 +93,7 @@ mkdir -p dist && zip -r dist/jupiterweb-moderno.zip manifest.json jupiterweb-mod
 ```
 
 Ao mudar a versão, atualize `@version` no script e `version` no `manifest.json`.
+
+## Licença
+
+[MIT](LICENSE).

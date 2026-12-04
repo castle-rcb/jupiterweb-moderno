@@ -5,6 +5,7 @@
 // @description  Interface mais simples e responsiva para o JupiterWeb da USP. Roda so no seu navegador: nao coleta nem envia nada.
 // @match        https://uspdigital.usp.br/jupiterweb/*
 // @run-at       document-end
+// @license      MIT
 // @grant        none
 // @downloadURL  https://raw.githubusercontent.com/castle-rcb/jupiterweb-moderno/main/jupiterweb-moderno.user.js
 // @updateURL    https://raw.githubusercontent.com/castle-rcb/jupiterweb-moderno/main/jupiterweb-moderno.user.js
