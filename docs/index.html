@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JupiterWeb Moderno: uma casca nova para o Júpiter da USP</title>
+<meta name="description" content="Projeto aberto, feito por alunos, que deixa o JupiterWeb da USP mais simples e utilizável no celular. Roda só no seu navegador.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root { --azul: #0b7285; --azul-escuro: #095c6b; --laranja: #f59f00; --tinta: #1b1f24; --suave: #57606a;
+    --borda: #d8dde4; --fundo: #f4f6f8; --papel: #fff; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fundo); color: var(--tinta);
+    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--azul-escuro); }
+  :focus-visible { outline: 3px solid var(--laranja); outline-offset: 2px; }
+  .faixa { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  header { background: var(--azul); color: #fff; padding: 56px 0 64px; }
+  header a { color: #fff; }
+  .marca { display: flex; align-items: center; gap: 12px; font-weight: 700; margin-bottom: 40px; }
+  .marca img { width: 40px; height: 40px; }
+  h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: 0 0 16px; max-width: 16ch; text-wrap: balance; }
+  header p { font-size: 20px; max-width: 52ch; margin: 0 0 28px; opacity: .95; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+  .botao { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 650; text-decoration: none;
+    background: #fff; color: var(--azul-escuro); }
+  .botao.vazado { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+  section { padding: 56px 0; }
+  section + section { border-top: 1px solid var(--borda); }
+  h2 { font-size: 28px; margin: 0 0 8px; text-wrap: balance; }
+  .intro { color: var(--suave); margin: 0 0 28px; max-width: 60ch; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .cartao { background: var(--papel); border: 1px solid var(--borda); border-radius: 14px; padding: 20px; }
+  .cartao h3 { margin: 0 0 6px; font-size: 18px; }
+  .cartao p, .cartao li { margin: 0; color: var(--suave); font-size: 16px; }
+  .cartao ol, .cartao ul { margin: 8px 0 0; padding-left: 20px; }
+  .cartao li + li { margin-top: 4px; }
+  .antes { font-size: 14px; color: var(--suave); margin-top: 10px !important; padding-top: 10px; border-top: 1px dashed var(--borda); }
+  .selo { display: inline-block; font-size: 13px; font-weight: 650; padding: 2px 10px; border-radius: 99px; margin-bottom: 10px; }
+  .feito { background: #d3f0e4; color: #0b5d3b; }
+  .aberto { background: #fff1cc; color: #7a4d00; }
+  code { background: #e8ecf0; padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+  footer { padding: 32px 0 48px; color: var(--suave); font-size: 15px; border-top: 1px solid var(--borda); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="faixa">
+    <div class="marca"><img src="icon.svg" alt=""> JupiterWeb Moderno</div>
+    <h1>O Júpiter da USP, mais simples e no celular</h1>
+    <p>Uma casca nova por cima do site oficial. Você entra com seu número USP e sua senha única, como sempre. Só a tela muda. Feito por alunos, com código aberto.</p>
+    <div class="botoes">
+      <a class="botao" href="#instalar">Como instalar</a>
+      <a class="botao vazado" href="#contribuir">Quero contribuir</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="muda">
+  <div class="faixa">
+    <h2>O que muda</h2>
+    <p class="intro">Cada melhoria nasceu de um tropeço real no site original.</p>
+    <div class="grade">
+      <div class="cartao">
+        <h3>Login que explica</h3>
+        <p>O campo se chama "Número USP" e avisa na hora se você digitar o email.</p>
+        <p class="antes">Antes: campo "Usuário" que apaga letras e @ sem dizer nada.</p>
+      </div>
+      <div class="cartao">
+        <h3>Matrícula em cartões</h3>
+        <p>Cada disciplina mostra turma, período ideal, créditos e inscritos por vaga. Um clique mostra a prévia do horário e os conflitos.</p>
+        <p class="antes">Antes: uma lista suspensa só com código e nome.</p>
+      </div>
+      <div class="cartao">
+        <h3>Questionário com progresso</h3>
+        <p>Uma barra diz quantas respostas obrigatórias faltam e leva você até a próxima.</p>
+        <p class="antes">Antes: dezenas de perguntas sem indicação do que falta.</p>
+      </div>
+      <div class="cartao">
+        <h3>Funciona no celular</h3>
+        <p>Letras e botões maiores, layout que se adapta e menu que abre no toque.</p>
+        <p class="antes">Antes: página de computador encolhida, com menus que só abrem com mouse.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="seguro">
+  <div class="faixa">
+    <h2>É seguro?</h2>
+    <p class="intro">A regra do projeto é mexer só na aparência.</p>
+    <div class="grade">
+      <div class="cartao"><h3>Roda só no seu navegador</h3><p>Não existe servidor do projeto. Nada sai do seu aparelho.</p></div>
+      <div class="cartao"><h3>Não vê sua senha</h3><p>O login continua sendo feito direto no site da USP.</p></div>
+      <div class="cartao"><h3>Não decide por você</h3><p>Adicionar disciplina e salvar matrícula continuam sendo os botões do próprio Júpiter.</p></div>
+      <div class="cartao"><h3>Dá para conferir</h3><p>É um arquivo só, aberto para qualquer pessoa ler. Desinstalou, o Júpiter volta a ser como era.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="instalar">
+  <div class="faixa">
+    <h2>Como instalar</h2>
+    <p class="intro">Escolha pelo aparelho. Depois de instalar, é só abrir o JupiterWeb normalmente.</p>
+    <div class="grade">
+      <div class="cartao">
+        <h3>Computador</h3>
+        <ol>
+          <li>Instale a extensão Tampermonkey no Chrome, Edge ou Firefox.</li>
+          <li>Abra o arquivo do script no repositório e clique em "Raw".</li>
+          <li>Clique em "Instalar".</li>
+        </ol>
+      </div>
+      <div class="cartao">
+        <h3>Android</h3>
+        <ol>
+          <li>Use o navegador Firefox.</li>
+          <li>No menu "Extensões", instale o Tampermonkey.</li>
+          <li>Siga os passos 2 e 3 do computador.</li>
+        </ol>
+      </div>
+      <div class="cartao">
+        <h3>iPhone e iPad</h3>
+        <ol>
+          <li>Instale o app gratuito Userscripts.</li>
+          <li>Ative em Ajustes, Safari, Extensões.</li>
+          <li>No Safari, abra o script em "Raw" e instale pelo ícone do Userscripts.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="intro" style="margin-top:20px">O Chrome do celular não aceita extensões. A versão de um clique nas lojas do Chrome e do Firefox está a caminho. O passo a passo completo está no <a href="https://github.com/castle-rcb/jupiterweb-moderno#como-instalar">README</a>.</p>
+  </div>
+</section>
+
+<section id="contribuir">
+  <div class="faixa">
+    <h2>Quero contribuir</h2>
+    <p class="intro">O Júpiter tem dezenas de telas e cada curso vê coisas diferentes. Quanto mais gente olhando, melhor fica. Não precisa saber programar.</p>
+    <div class="grade">
+      <div class="cartao">
+        <h3>Conte onde você travou</h3>
+        <p>Qual tela confundiu você? Abra uma <a href="https://github.com/castle-rcb/jupiterweb-moderno/issues">issue</a> descrevendo o que tentou fazer e o que aconteceu.</p>
+      </div>
+      <div class="cartao">
+        <h3>Avise quando quebrar</h3>
+        <p>Se a USP mudar uma página, a casca pode parar de funcionar ali. Diga qual tela e qual navegador.</p>
+      </div>
+      <div class="cartao">
+        <h3>Teste no seu curso</h3>
+        <p>Optativas, estágio, bolsas, requerimentos: várias telas só aparecem para alguns alunos.</p>
+      </div>
+      <div class="cartao">
+        <h3>Mande código</h3>
+        <p>É um arquivo JavaScript, sem build e sem dependências. Leia o <a href="https://github.com/castle-rcb/jupiterweb-moderno/blob/main/CONTRIBUTING.md">guia de contribuição</a> e abra um pull request.</p>
+      </div>
+    </div>
+    <p class="intro" style="margin-top:20px"><strong>Cuidado com prints:</strong> antes de anexar uma captura de tela, cubra seu nome, número USP, notas e qualquer dado pessoal.</p>
+  </div>
+</section>
+
+<section id="telas">
+  <div class="faixa">
+    <h2>Telas</h2>
+    <p class="intro">O que já foi trabalhado e o que está esperando alguém.</p>
+    <div class="grade">
+      <div class="cartao"><span class="selo feito">Feito</span><h3>Login</h3><p>Rótulos claros e aviso de email.</p></div>
+      <div class="cartao"><span class="selo feito">Feito</span><h3>Questionário cadastral</h3><p>Progresso e atalho para o que falta.</p></div>
+      <div class="cartao"><span class="selo feito">Feito</span><h3>Matrícula: montar grade</h3><p>Obrigatórias em cartões, prévia e conflitos.</p></div>
+      <div class="cartao"><span class="selo aberto">Aberto</span><h3>Matrícula: optativas e finalizar</h3><p>Filtros por dia e horário, prioridades e resumo antes de salvar.</p></div>
+      <div class="cartao"><span class="selo aberto">Aberto</span><h3>Grade horária e histórico</h3><p>Leitura no celular e exportar para a agenda.</p></div>
+      <div class="cartao"><span class="selo aberto">Aberto</span><h3>Resultado das consolidações</h3><p>Explicar reservada, lista de espera e turma lotada em português claro.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="faixa">
+    Projeto independente, sem vínculo com a Universidade de São Paulo ou com a STI. "JupiterWeb" é o sistema oficial da USP; este projeto apenas altera a forma como ele aparece no seu navegador.
+    <br><a href="https://github.com/castle-rcb/jupiterweb-moderno">Código no GitHub</a>
+  </div>
+</footer>
+
+</body>
+</html>

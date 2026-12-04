@@ -4,3 +4,9 @@
 .dev.vars
 node_modules/
 dist/
+.claude/
+*.pem
+*.key
+build/
+out/
+.wrangler/
