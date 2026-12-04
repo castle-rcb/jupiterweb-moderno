@@ -6,6 +6,8 @@
 // @match        https://uspdigital.usp.br/jupiterweb/*
 // @run-at       document-end
 // @grant        none
+// @downloadURL  https://raw.githubusercontent.com/castle-rcb/jupiterweb-moderno/main/jupiterweb-moderno.user.js
+// @updateURL    https://raw.githubusercontent.com/castle-rcb/jupiterweb-moderno/main/jupiterweb-moderno.user.js
 // ==/UserScript==
 
 (() => {
