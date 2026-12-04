@@ -61,6 +61,7 @@
     #jm-barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9999; display: flex; gap: 12px;
       align-items: center; justify-content: center; padding: 10px 16px; background: #fff;
       border-top: 1px solid var(--jm-borda); box-shadow: 0 -2px 12px rgba(0,0,0,.08); }
+    #jm-barra[hidden] { display: none; }
 
     /* matricula: disciplinas em cartoes no lugar do dropdown */
     .jm-oculto { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -72,6 +73,10 @@
     .jm-disc small { display: block; margin-top: 4px; font-size: 13px; color: #57606a; }
     .jm-disc small.jm-cheia { color: var(--jm-alerta); font-weight: 600; }
     .ui-jqgrid { max-width: 100%; overflow-x: auto; }
+    /* a grade corta o nome da disciplina e o paginador nao aguenta os campos grandes do tema */
+    #layout_conteudo .ui-jqgrid tr.jqgrow td { white-space: normal; height: auto; padding: 6px 4px; }
+    #layout_conteudo .ui-jqgrid .ui-pg-table input, #layout_conteudo .ui-jqgrid .ui-pg-table select,
+    #layout_conteudo .ui-jqgrid .ui-pg-table td { font-size: 12px !important; padding: 1px 2px; border-radius: 3px; }
 
     @media (max-width: 760px) {
       #layout_cabecalho td[width="180"] { width: auto; }
@@ -157,7 +162,26 @@
     const lista = document.createElement('div');
     lista.id = 'jm-lista';
     (disc.closest('p') || disc).after(lista);
+    // O botao de adicionar fica abaixo de todos os cartoes; a barra fixa traz a acao para perto.
+    const adicionar = document.getElementById('adicionarDisciplina');
+    const barra = document.createElement('div');
+    barra.id = 'jm-barra';
+    barra.setAttribute('role', 'status');
+    const rotulo = document.createElement('span');
+    const acao = document.createElement('button');
+    acao.type = 'button';
+    acao.className = 'jm-btn';
+    acao.textContent = 'Adicionar à grade';
+    acao.onclick = () => adicionar.click();
+    barra.append(rotulo, acao);
+    document.body.appendChild(barra);
+    const atualizarBarra = () => {
+      // some com a barra em outras abas (lista invisivel) ou sem disciplina selecionada
+      barra.hidden = !disc.value || !lista.offsetParent;
+      rotulo.textContent = disc.value ? `${disc.value.split('|')[0]} selecionada (prévia na grade)` : '';
+    };
     const render = () => {
+      atualizarBarra();
       // disciplinasPossiveis e global da pagina; exige rodar no contexto da pagina (@grant none).
       const dados = new Map((window.disciplinasPossiveis || []).map((d) => [`${d.coddis}|${d.verdis}|${d.codtur}`, d]));
       const ops = [...disc.options].filter((o) => o.value);
@@ -186,6 +210,7 @@
       }));
     };
     aoMudarOpcoes(disc, render);
+    document.addEventListener('click', () => setTimeout(atualizarBarra)); // troca de aba esconde a barra
   }
 
   // ---- Questionario obrigatorio que bloqueia todas as telas restritas ate ser enviado:
